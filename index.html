@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed Call Cost Calculator | SystemsPal</title>
+<link rel="canonical" href="https://systemspal.com/tools/missed-call-calculator">
+<style>
+:root{--ink:#171A20;--accent:#3E6AE1;--soft:#5C5E62}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{font:16px/1.5 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+.card{background:#F4F4F4;border-radius:8px;padding:22px;max-width:560px;margin:0 auto}
+h1{font:600 1.45rem/1.15 "Inter Tight","Arial Narrow",sans-serif;margin:0 0 4px}
+.sub{margin:0 0 14px;color:var(--soft);font-size:.98rem}
+label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;font-size:1rem;margin-top:16px}
+output{font:600 1.3rem "Inter Tight",sans-serif;color:var(--ink);white-space:nowrap}
+input[type=range]{width:100%;margin-top:8px;accent-color:var(--accent);height:28px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stat{background:#fff;border-radius:8px;padding:10px;text-align:center}
+.stat b{display:block;font:600 1.4rem "Inter Tight",sans-serif;color:var(--ink)}
+.stat span{font-size:.92rem}
+.total{margin-top:14px;border-radius:8px;background:#fff;color:var(--ink);padding:16px;text-align:center}
+.total div{font-size:1rem;color:var(--soft)}
+.total strong{display:block;font:600 2.2rem/1.1 "Inter Tight",sans-serif;color:var(--ink);margin-top:4px}
+.by{margin:12px 0 0;text-align:center;font-size:.92rem;color:var(--soft)}
+.by a{color:var(--accent);font-weight:600}
+@media(max-width:440px){.card{padding:16px}h1{font-size:1.3rem}.sub{margin-bottom:8px}label{margin-top:10px;font-size:.95rem}input[type=range]{margin-top:4px}.stats{margin-top:12px}.total{margin-top:10px;padding:12px}.total strong{font-size:1.9rem}}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Missed call cost calculator</h1>
+  <p class="sub">See what unanswered calls cost a business each year.</p>
+  <label for="m1">Calls per week <output id="p1">25</output></label>
+  <input id="m1" type="range" min="5" max="150" value="25">
+  <label for="m2">Calls missed <output id="p2">25%</output></label>
+  <input id="m2" type="range" min="5" max="80" step="5" value="25">
+  <label for="m3">Callers who&rsquo;d hire you <output id="p3">30%</output></label>
+  <input id="m3" type="range" min="5" max="80" step="5" value="30">
+  <label for="m4">Average job <output id="p4">$800</output></label>
+  <input id="m4" type="range" min="100" max="20000" step="100" value="800">
+  <div class="stats">
+    <div class="stat"><b id="s1">27</b><span>missed calls a month</span></div>
+    <div class="stat"><b id="s2">8</b><span>jobs lost a month</span></div>
+  </div>
+  <div class="total"><div>Walking away every year</div><strong id="yr">$78,000</strong></div>
+  <p class="by">Free calculator by <a href="https://systemspal.com/tools/missed-call-calculator" target="_blank" rel="noopener">SystemsPal</a></p>
+</div>
+<script>
+(function(){
+  var m=[1,2,3,4].map(function(i){return document.getElementById("m"+i);});
+  function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+  function calc(){
+    var calls=+m[0].value,miss=+m[1].value/100,hire=+m[2].value/100,job=+m[3].value;
+    var missed=calls*4.33*miss,lost=missed*hire;
+    document.getElementById("p1").textContent=calls;
+    document.getElementById("p2").textContent=Math.round(miss*100)+"%";
+    document.getElementById("p3").textContent=Math.round(hire*100)+"%";
+    document.getElementById("p4").textContent=money(job);
+    document.getElementById("s1").textContent=Math.round(missed);
+    document.getElementById("s2").textContent=Math.round(lost);
+    document.getElementById("yr").textContent=money(lost*job*12);
+  }
+  m.forEach(function(x){x.addEventListener("input",calc);});calc();
+})();
+</script>
+</body>
+</html>
