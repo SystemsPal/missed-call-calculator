@@ -32,32 +32,29 @@ input[type=range]{width:100%;margin-top:8px;accent-color:var(--accent);height:28
 <div class="card">
   <h1>Missed call cost calculator</h1>
   <p class="sub">See what unanswered calls cost a business each year.</p>
-  <label for="m1">Calls per week <output id="p1">25</output></label>
-  <input id="m1" type="range" min="5" max="150" value="25">
-  <label for="m2">Calls missed <output id="p2">25%</output></label>
-  <input id="m2" type="range" min="5" max="80" step="5" value="25">
-  <label for="m3">Callers who&rsquo;d hire you <output id="p3">30%</output></label>
-  <input id="m3" type="range" min="5" max="80" step="5" value="30">
-  <label for="m4">Average job <output id="p4">$800</output></label>
-  <input id="m4" type="range" min="100" max="20000" step="100" value="800">
+  <label for="m1">Calls missed per week <output id="p1">6</output></label>
+  <input id="m1" type="range" min="1" max="60" value="6">
+  <label for="m2">Callers who&rsquo;d hire you <output id="p2">30%</output></label>
+  <input id="m2" type="range" min="5" max="80" step="5" value="30">
+  <label for="m3">Average job <output id="p3">$800</output></label>
+  <input id="m3" type="range" min="100" max="20000" step="100" value="800">
   <div class="stats">
-    <div class="stat"><b id="s1">27</b><span>missed calls a month</span></div>
+    <div class="stat"><b id="s1">26</b><span>missed calls a month</span></div>
     <div class="stat"><b id="s2">8</b><span>jobs lost a month</span></div>
   </div>
-  <div class="total"><div>Walking away every year</div><strong id="yr">$78,000</strong></div>
+  <div class="total"><div>Walking away every year</div><strong id="yr">$74,822</strong></div>
   <p class="by">Free calculator by <a href="https://systemspal.com/tools/missed-call-calculator" target="_blank" rel="noopener">SystemsPal</a></p>
 </div>
 <script>
 (function(){
-  var m=[1,2,3,4].map(function(i){return document.getElementById("m"+i);});
+  var m=[1,2,3].map(function(i){return document.getElementById("m"+i);});
   function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
   function calc(){
-    var calls=+m[0].value,miss=+m[1].value/100,hire=+m[2].value/100,job=+m[3].value;
-    var missed=calls*4.33*miss,lost=missed*hire;
-    document.getElementById("p1").textContent=calls;
-    document.getElementById("p2").textContent=Math.round(miss*100)+"%";
-    document.getElementById("p3").textContent=Math.round(hire*100)+"%";
-    document.getElementById("p4").textContent=money(job);
+    var miss=+m[0].value,hire=+m[1].value/100,job=+m[2].value;
+    var missed=miss*4.33,lost=missed*hire;
+    document.getElementById("p1").textContent=miss;
+    document.getElementById("p2").textContent=Math.round(hire*100)+"%";
+    document.getElementById("p3").textContent=money(job);
     document.getElementById("s1").textContent=Math.round(missed);
     document.getElementById("s2").textContent=Math.round(lost);
     document.getElementById("yr").textContent=money(lost*job*12);

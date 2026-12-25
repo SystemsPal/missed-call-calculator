@@ -6,8 +6,7 @@ A free, browser-based calculator that estimates how unanswered calls could affec
 
 ## Features
 
-- Set an estimated number of incoming calls per week.
-- Estimate the percentage of calls that go unanswered.
+- Set the number of calls missed per week.
 - Estimate the share of missed callers who might have become customers.
 - Enter an average job value.
 - See estimated missed calls and potentially lost jobs per month.
@@ -17,12 +16,11 @@ A free, browser-based calculator that estimates how unanswered calls could affec
 ## How to use
 
 1. Open the [Missed Call Cost Calculator](https://systemspal.com/tools/missed-call-calculator).
-2. Set the average number of calls received per week.
-3. Set the estimated percentage of calls missed.
-4. Set the estimated percentage of missed callers who would have hired the business.
-5. Enter the average value of a job.
-6. Review the monthly estimates and the annual revenue estimate.
-7. Adjust the inputs to compare different scenarios.
+2. Set the number of calls missed per week. The call log on the phone shows last week's count.
+3. Set the estimated percentage of missed callers who would have hired the business.
+4. Enter the average value of a job.
+5. Review the monthly estimates and the annual revenue estimate.
+6. Adjust the inputs to compare different scenarios.
 
 Use figures that reflect the business as closely as possible. The results are estimates, not a forecast or a guarantee of revenue.
 
@@ -38,13 +36,13 @@ This project is a standalone static web page with no external dependencies, pack
 
 The calculator uses the values entered by the visitor:
 
-- **Estimated missed calls per month:** calls per week × 4.33 × missed-call percentage.
+- **Estimated missed calls per month:** missed calls per week × 4.33.
 - **Estimated potentially lost jobs per month:** estimated missed calls per month × estimated hire percentage.
 - **Estimated annual revenue opportunity:** estimated potentially lost jobs per month × average job value × 12.
 
 The 4.33 multiplier approximates the average number of weeks in a month.
 
-These calculations are simplified estimates. They assume the selected percentages and average job value remain consistent over time. Actual outcomes depend on factors such as caller intent, seasonality, availability, pricing, competition, and whether callers contact another business.
+These calculations are simplified estimates. They assume the number of missed calls, the hire percentage and the average job value remain consistent over time. Actual outcomes depend on factors such as caller intent, seasonality, availability, pricing, competition, and whether callers contact another business.
 
 ## Project structure
 
